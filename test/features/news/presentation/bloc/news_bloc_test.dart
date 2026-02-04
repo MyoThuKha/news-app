@@ -56,7 +56,7 @@ void main() {
       when(
         mockGetNewsUseCase.call(NoParams()),
       ).thenAnswer((_) => Stream.fromIterable([testNews]));
-      when(mockFetchNewsUseCase.call(NoParams())).thenAnswer((_) async {});
+      when(mockFetchNewsUseCase.call(1)).thenAnswer((_) async {});
 
       final bloc = NewsBloc(
         fetchNewsUseCase: mockFetchNewsUseCase,
@@ -83,7 +83,7 @@ void main() {
       when(
         mockGetNewsUseCase.call(NoParams()),
       ).thenAnswer((_) => Stream.fromIterable([testNews]));
-      when(mockFetchNewsUseCase.call(NoParams())).thenAnswer((_) async {});
+      when(mockFetchNewsUseCase.call(1)).thenAnswer((_) async {});
 
       final bloc = NewsBloc(
         fetchNewsUseCase: mockFetchNewsUseCase,
@@ -103,7 +103,7 @@ void main() {
       when(
         mockGetNewsUseCase.call(NoParams()),
       ).thenAnswer((_) => Stream.fromIterable([<NewsEntity>[]]));
-      when(mockFetchNewsUseCase.call(NoParams())).thenAnswer((_) async {});
+      when(mockFetchNewsUseCase.call(1)).thenAnswer((_) async {});
 
       final bloc = NewsBloc(
         fetchNewsUseCase: mockFetchNewsUseCase,
@@ -164,7 +164,7 @@ void main() {
         when(
           mockGetNewsUseCase.call(NoParams()),
         ).thenAnswer((_) => Stream.fromIterable([multipleNews]));
-        when(mockFetchNewsUseCase.call(NoParams())).thenAnswer((_) async {});
+        when(mockFetchNewsUseCase.call(1)).thenAnswer((_) async {});
 
         final bloc = NewsBloc(
           fetchNewsUseCase: mockFetchNewsUseCase,
@@ -195,7 +195,7 @@ void main() {
         when(
           mockGetNewsUseCase.call(NoParams()),
         ).thenAnswer((_) => Stream.fromIterable([newsWithEmptyId]));
-        when(mockFetchNewsUseCase.call(NoParams())).thenAnswer((_) async {});
+        when(mockFetchNewsUseCase.call(1)).thenAnswer((_) async {});
 
         final bloc = NewsBloc(
           fetchNewsUseCase: mockFetchNewsUseCase,
@@ -213,7 +213,7 @@ void main() {
         when(
           mockGetNewsUseCase.call(NoParams()),
         ).thenAnswer((_) => Stream.fromIterable([testNews]));
-        when(mockFetchNewsUseCase.call(NoParams())).thenAnswer((_) async {});
+        when(mockFetchNewsUseCase.call(1)).thenAnswer((_) async {});
 
         final bloc = NewsBloc(
           fetchNewsUseCase: mockFetchNewsUseCase,

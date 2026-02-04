@@ -11,7 +11,7 @@ void main() {
       description: 'description',
       url: 'url',
       urlToImage: 'urlToImage',
-      publishedAt: 'publishedAt',
+      publishedAt: null,
       content: 'content',
     );
 
@@ -22,7 +22,7 @@ void main() {
       description: 'description',
       url: 'url',
       urlToImage: 'urlToImage',
-      publishedAt: 'publishedAt',
+      publishedAt: null,
       content: 'content',
     );
 

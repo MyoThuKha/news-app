@@ -17,7 +17,7 @@ void main() {
       'should return list of NewsModel when fetchNews is successful',
       () async {
         // Act
-        final result = await newsApiService.fetchNews();
+        final result = await newsApiService.fetchNews(1);
 
         // Assert
         expect(result, isA<List<NewsModel>>());

@@ -7,6 +7,7 @@ import 'package:news/features/news/presentation/bloc/news_details/news_details_b
 import 'package:news/features/news/presentation/widgets/last_updated_timestamp.dart';
 import 'package:news/injection/injection_container.dart';
 import 'package:news/core/ui/extensions/context_extensions.dart';
+import 'package:share_plus/share_plus.dart';
 
 class DetailsPage extends StatelessWidget {
   const DetailsPage({super.key});
@@ -69,9 +70,7 @@ class _DetailView extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             FilledButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
+              onPressed: () => _onShare(context),
               child: const Icon(Icons.share),
             ),
           ],
@@ -137,6 +136,12 @@ class _DetailView extends StatelessWidget {
         ),
       ],
     );
+  }
+
+
+  void _onShare(BuildContext context) {
+    final url = ModalRoute.of(context)!.settings.arguments as String;
+    SharePlus.instance.share(ShareParams(uri: Uri.tryParse(url)));
   }
 }
 

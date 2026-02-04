@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:news/core/utils/date_format_util.dart';
-import 'package:news/features/news/data/mappers/mappers.dart';
 import 'package:news/features/news/data/models/models.dart';
 import 'package:news/features/news/domain/entities/entities.dart';
 
