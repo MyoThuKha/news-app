@@ -1,10 +1,12 @@
 import 'package:get_it/get_it.dart';
 import 'package:news/config/database/app_database.dart';
+import 'package:news/core/network/connectivity_service.dart';
 import 'package:news/core/network/dio_client.dart';
 import 'package:news/features/news/data/datasources/datasources.dart';
 import 'package:news/features/news/data/repositories/news_repository_impl.dart';
 import 'package:news/features/news/domain/repositories/news_repository.dart';
 import 'package:news/features/news/domain/usecases/usecases.dart';
+import 'package:news/features/news/presentation/bloc/connection/connection_bloc.dart';
 import 'package:news/features/news/presentation/bloc/featured_news/featured_news_bloc.dart';
 import 'package:news/features/news/presentation/bloc/news/news_bloc.dart';
 import 'package:news/features/news/presentation/bloc/news_details/news_details_bloc.dart';
@@ -48,7 +50,6 @@ Future<void> initNewsDeps() async {
     () => GetNewsDetailUseCase(sl<NewsRepository>()),
   );
 
-
   // Bloc
   sl.registerFactory(
     () => NewsBloc(
@@ -60,6 +61,11 @@ Future<void> initNewsDeps() async {
     () => FeaturedNewsBloc(
       fetchFeaturedNewsUseCase: sl<FetchFeaturedNewsUseCase>(),
       getFeaturedNewsUseCase: sl<GetFeaturedNewsUseCase>(),
+    ),
+  );
+  sl.registerFactory(
+    () => ConnectionBloc(
+      connectionService: sl<ConnectivityService>(),
     ),
   );
 

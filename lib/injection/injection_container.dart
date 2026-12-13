@@ -1,9 +1,11 @@
 import 'dart:io';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:get_it/get_it.dart';
 import 'package:news/config/database/app_database.dart';
+import 'package:news/core/network/connectivity_service.dart';
 import 'package:news/core/network/dio_client.dart';
 import 'package:news/core/network/network_config.dart';
 import 'package:news/injection/news_injection.dart';
@@ -29,7 +31,6 @@ Future<void> initDependencies() async {
     ),
   );
 
-
   // news local db
   sl.registerLazySingleton<AppDatabase>(() {
     return AppDatabase(
@@ -40,6 +41,10 @@ Future<void> initDependencies() async {
       }),
     );
   });
+
+  sl.registerLazySingleton<ConnectivityService>(
+    () => ConnectivityServiceImpl(Connectivity()),
+  );
 
   await initThemeDeps();
   await initNewsDeps();
